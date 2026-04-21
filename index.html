@@ -517,6 +517,13 @@
         border: none;
         background: #000;
         color: #fff;
+        animation: liveNudge 1.6s ease-in-out infinite;
+        box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+      }
+      .hero-cam-btn.primary:hover,
+      .hero-cam-btn.primary:focus {
+        animation-play-state: paused;
+        transform: translateY(-1px) scale(1.03);
       }
       .hero-cam-btn.secondary {
         border: 1px solid rgba(0,0,0,0.08);
@@ -805,6 +812,13 @@
         0% { opacity: 0.7; transform: translateY(4px); }
         100% { opacity: 1; transform: translateY(0px); }
       }
+      @keyframes liveNudge {
+        0%, 100% { transform: translateY(0) scale(1); }
+        20% { transform: translateY(-2px) scale(1.04); }
+        40% { transform: translateY(0) scale(1); }
+        60% { transform: translateX(2px) scale(1.03); }
+        80% { transform: translateX(0) scale(1); }
+      }
 
       @media (min-width: 640px) {
         .container { width: min(1120px, calc(100% - 48px)); }
@@ -858,7 +872,6 @@
 
                     <div class="gif-center" id="heroCameraPlaceholder">
                       <div class="gif-kicker">Preview</div>
-                      <div class="gif-title">Go Live</div>
                     </div>
 
                     <div class="gif-card views">
@@ -877,7 +890,7 @@
                 </div>
 
                 <div class="hero-cam-actions">
-                  <button id="heroCamStartBtn" type="button" class="hero-cam-btn primary">Camera</button>
+                  <button id="heroCamStartBtn" type="button" class="hero-cam-btn primary">Live</button>
                   <button id="heroCamStopBtn" type="button" class="hero-cam-btn secondary">Off</button>
                 </div>
               </div>
@@ -1076,3 +1089,4 @@
     </script>
   </body>
 </html>
+
