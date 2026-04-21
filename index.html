@@ -85,7 +85,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        padding: 16px 0;
+        padding: 12px 0;
       }
 
       .brand {
@@ -129,7 +129,7 @@
       }
       .button-light:hover { background: rgba(0, 0, 0, 0.03); }
 
-      .hero { padding: 80px 0; }
+      .hero { padding: 8px 0 80px; }
       .hero-grid {
         display: grid;
         gap: 36px;
@@ -143,7 +143,7 @@
         color: var(--muted-2);
       }
       .hero h1 {
-        margin-top: 18px;
+        margin-top: 10px;
         font-size: clamp(44px, 8vw, 72px);
         font-weight: 600;
         line-height: 0.94;
@@ -151,7 +151,7 @@
       }
       .hero-copy {
         max-width: 560px;
-        margin-top: 24px;
+        margin-top: 18px;
         font-size: clamp(18px, 2.5vw, 20px);
         line-height: 1.75;
         color: var(--muted);
@@ -334,34 +334,46 @@
         display: flex;
         justify-content: flex-start;
         align-items: flex-start;
-        margin-top: 18px;
+        margin-top: 2px;
       }
       .gif-shell {
-        width: 140px;
-        border-radius: 38px;
-        padding: 10px;
+        width: 156px;
+        border-radius: 28px;
+        padding: 8px;
         background:
           linear-gradient(180deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.14) 100%),
           radial-gradient(circle at 10% 10%, rgba(255,255,255,0.52), transparent 28%),
           #ebe3d6;
         border: 1px solid rgba(0,0,0,0.05);
         box-shadow:
-          0 26px 80px rgba(0,0,0,0.08),
+          0 12px 30px rgba(0,0,0,0.06),
+          0 28px 60px rgba(0,0,0,0.05),
           inset 0 1px 0 rgba(255,255,255,0.7);
         backdrop-filter: blur(14px);
       }
       .gif-topbar {
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-start;
         padding: 4px 4px 8px;
       }
-      .gif-brand {
-        font-size: 7px;
-        letter-spacing: 0.18em;
-        color: rgba(23,23,23,0.36);
-        font-weight: 600;
+      .gif-brand,
+      .gif-brand-hidden-fallback {
+        display: none;
       }
+      .gif-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.9);
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: rgba(17,17,17,0.82);
+      }
+
       .gif-status {
         display: inline-flex;
         align-items: center;
@@ -386,13 +398,22 @@
         width: 100%;
         aspect-ratio: 1 / 1;
         overflow: hidden;
-        border-radius: 20px;
+        border-radius: 18px;
         background:
-          radial-gradient(circle at 22% 20%, rgba(131, 98, 255, 0.26), transparent 22%),
-          radial-gradient(circle at 78% 22%, rgba(255, 122, 58, 0.14), transparent 18%),
-          radial-gradient(circle at 50% 80%, rgba(255,255,255,0.04), transparent 22%),
+          radial-gradient(circle at 22% 20%, rgba(131, 98, 255, 0.20), transparent 22%),
+          radial-gradient(circle at 78% 22%, rgba(255, 122, 58, 0.12), transparent 18%),
           linear-gradient(180deg, #141219 0%, #0d0d11 100%);
-        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+        box-shadow:
+          inset 0 0 0 1px rgba(255,255,255,0.04),
+          0 8px 24px rgba(0,0,0,0.16);
+      }
+      #heroCameraPreview {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        transform: scaleX(-1);
+        background: #0d0d11;
       }
       .gif-grid {
         position: absolute;
@@ -403,6 +424,7 @@
         background-size: 36px 36px;
         opacity: 0.08;
         mask-image: linear-gradient(180deg, rgba(0,0,0,0.22), transparent 80%);
+        pointer-events: none;
       }
       .gif-center {
         position: absolute;
@@ -428,46 +450,16 @@
         letter-spacing: -0.06em;
         font-weight: 700;
         color: #fff;
-        max-width: 90px;
+        max-width: 104px;
       }
-      .gif-sub, .comment-stack, .widget-note {
+      .gif-sub, .comment-stack, .widget-note, .orb {
         display: none;
-      }
-      .orb {
-        position: absolute;
-        border-radius: 999px;
-        filter: blur(8px);
-        opacity: 0.75;
-        animation: floatOrb 10s ease-in-out infinite;
-      }
-      .orb-1 {
-        width: 44px;
-        height: 44px;
-        background: rgba(127, 91, 255, 0.36);
-        top: 18%;
-        left: 18%;
-      }
-      .orb-2 {
-        width: 32px;
-        height: 32px;
-        background: rgba(255, 121, 58, 0.22);
-        top: 24%;
-        right: 16%;
-        animation-delay: 1.8s;
-      }
-      .orb-3 {
-        width: 52px;
-        height: 52px;
-        background: rgba(255,255,255,0.06);
-        bottom: 14%;
-        left: 38%;
-        animation-delay: 3.2s;
       }
       .gif-card {
         position: absolute;
         z-index: 3;
         border: 1px solid rgba(255,255,255,0.06);
-        background: rgba(12,12,16,0.22);
+        background: rgba(12,12,16,0.24);
         color: #fff;
         backdrop-filter: blur(14px);
         border-radius: 12px;
@@ -509,8 +501,30 @@
         background: rgba(255,255,255,0.05);
         color: rgba(255,255,255,0.66);
       }
+      .hero-cam-actions {
+        display: flex;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .hero-cam-btn {
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 10px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .hero-cam-btn.primary {
+        border: none;
+        background: #000;
+        color: #fff;
+      }
+      .hero-cam-btn.secondary {
+        border: 1px solid rgba(0,0,0,0.08);
+        background: rgba(255,255,255,0.4);
+        color: #171717;
+      }
 
-      /* Option C: luxury interactive camera widget */
+      /* Option C: luxury interactive camera widget removed */
       .camera-demo-wrap {
         display: grid;
         gap: 28px;
@@ -795,7 +809,7 @@
       @media (min-width: 640px) {
         .container { width: min(1120px, calc(100% - 48px)); }
         .header-phone { display: inline; }
-        .hero { padding: 112px 0; }
+        .hero { padding: 18px 0 112px; }
         .section { padding: 80px 0; }
         .contact-buttons { flex-direction: row; }
       }
@@ -829,43 +843,46 @@
         <div class="container hero-grid">
           <div class="hero-copy-wrap">
             <section class="gif-live-widget">
-              <div class="gif-shell">
-                <div class="gif-topbar">
-                  <div class="gif-brand">LIVE STREAM ATX</div>
-                  <div class="gif-status">
-                    <span class="gif-live-dot"></span>
-                    <span>LIVE</span>
+              <div>
+                <div class="gif-shell">
+                  <div class="gif-topbar">
+                    <div class="gif-status">
+                      <span class="gif-live-dot"></span>
+                      <span>LIVE</span>
+                    </div>
+                  </div>
+
+                  <div class="gif-stage">
+                    <video id="heroCameraPreview" autoplay playsinline muted></video>
+                    <div class="gif-grid"></div>
+
+                    <div class="gif-center" id="heroCameraPlaceholder">
+                      <div class="gif-kicker">Preview</div>
+                      <div class="gif-title">Go Live</div>
+                    </div>
+
+                    <div class="gif-card views">
+                      <div class="mini-label">Viewers</div>
+                      <div class="viewer-count" id="gifViewerCount">148</div>
+                    </div>
+
+                    <div class="gif-card dist">
+                      <div class="mini-label">Distribution</div>
+                      <div class="pill-row">
+                        <span>X</span>
+                        <span>Reels</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <div class="gif-stage">
-                  <div class="gif-grid"></div>
-                  <div class="orb orb-1"></div>
-                  <div class="orb orb-2"></div>
-                  <div class="orb orb-3"></div>
-
-                  <div class="gif-center">
-                    <div class="gif-kicker">Live motion</div>
-                    <div class="gif-title">Live first</div>
-                  </div>
-
-                  <div class="gif-card views">
-                    <div class="mini-label">Viewers</div>
-                    <div class="viewer-count" id="gifViewerCount">148</div>
-                  </div>
-
-                  <div class="gif-card dist">
-                    <div class="mini-label">Distribution</div>
-                    <div class="pill-row">
-                      <span>X</span>
-                      <span>Reels</span>
-                    </div>
-                  </div>
+                <div class="hero-cam-actions">
+                  <button id="heroCamStartBtn" type="button" class="hero-cam-btn primary">Camera</button>
+                  <button id="heroCamStopBtn" type="button" class="hero-cam-btn secondary">Off</button>
                 </div>
               </div>
             </section>
 
-            <p class="eyebrow">Austin’s founder-led livestream service</p>
             <h1>People won’t wait. They’ll watch live.</h1>
             <p class="hero-copy">
               I help founders, creators, and local businesses turn real-world moments into real-time attention through IRL livestreams and clip-ready content.
@@ -877,69 +894,6 @@
             <p class="hero-proof">
               I already invested thousands into a professional IRL livestream setup so you can skip the gear, subscriptions, and headaches.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container camera-demo-wrap">
-          <div>
-            <p class="section-label">Option C</p>
-            <h2 class="section-title">Luxury live demo before the real camera setup.</h2>
-            <p class="two-col-copy" style="margin-top:16px;">
-              This section is the more premium interactive version. It keeps the cinematic shell and floating live indicators, but lets the visitor turn on their own camera to feel the stream in a more personal way.
-            </p>
-          </div>
-
-          <div class="lux-live-shell">
-            <div class="lux-live-topbar">
-              <div class="lux-live-brand">LIVE STREAM ATX</div>
-              <div class="lux-live-status">
-                <span class="lux-live-dot"></span>
-                <span>LIVE</span>
-              </div>
-            </div>
-
-            <div class="lux-live-stage">
-              <video id="luxCameraPreview" autoplay playsinline muted></video>
-              <div id="luxCameraPlaceholder" class="lux-live-placeholder">
-                <div class="lux-orb orb-1"></div>
-                <div class="lux-orb orb-2"></div>
-                <div class="lux-orb orb-3"></div>
-                <div class="lux-center-copy">
-                  <div class="lux-center-kicker">Interactive demo</div>
-                  <div class="lux-center-title">See yourself live</div>
-                  <div class="lux-center-sub">Turn on your camera to preview the energy of a live stream.</div>
-                </div>
-              </div>
-
-              <div class="lux-overlay-grid"></div>
-
-              <div class="lux-float-card views-card">
-                <div class="lux-mini-label">Viewers</div>
-                <div class="lux-counter" id="luxViewerCount">148</div>
-              </div>
-
-              <div class="lux-float-card clip-card">
-                <div class="lux-mini-label">Distribution</div>
-                <div class="lux-pill-row">
-                  <span>X</span>
-                  <span>Reels</span>
-                  <span>Shorts</span>
-                </div>
-              </div>
-
-              <div class="lux-comment-stack">
-                <div class="lux-comment comment-a">This feels premium</div>
-                <div class="lux-comment comment-b">Way more alive than a recap</div>
-                <div class="lux-comment comment-c">Need this for our launch</div>
-              </div>
-            </div>
-
-            <div class="lux-live-actions">
-              <button id="luxStartCameraBtn" type="button" class="lux-btn lux-btn-dark">Turn on camera</button>
-              <button id="luxStopCameraBtn" type="button" class="lux-btn lux-btn-light">Turn off</button>
-            </div>
           </div>
         </div>
       </section>
@@ -1085,55 +1039,40 @@
         gifViewerNode.style.animation = 'countUp 0.25s ease';
       }, 1800);
 
-      let luxCameraStream = null;
-      let luxCountInterval = null;
-      const luxViewerNode = document.getElementById('luxViewerCount');
+      let heroCameraStream = null;
 
-      function startLuxCounter() {
-        let count = 148;
-        clearInterval(luxCountInterval);
-        luxCountInterval = setInterval(() => {
-          count += Math.floor(Math.random() * 4) + 1;
-          if (luxViewerNode) luxViewerNode.textContent = count;
-        }, 1800);
-      }
-
-      async function startLuxCamera() {
-        const video = document.getElementById('luxCameraPreview');
-        const placeholder = document.getElementById('luxCameraPlaceholder');
+      async function startHeroCamera() {
+        const video = document.getElementById('heroCameraPreview');
+        const placeholder = document.getElementById('heroCameraPlaceholder');
 
         try {
-          luxCameraStream = await navigator.mediaDevices.getUserMedia({
+          heroCameraStream = await navigator.mediaDevices.getUserMedia({
             video: { facingMode: 'user' },
             audio: false,
           });
-          video.srcObject = luxCameraStream;
+          video.srcObject = heroCameraStream;
           if (placeholder) placeholder.style.display = 'none';
-          startLuxCounter();
         } catch (error) {
           alert('Camera access was denied or unavailable on this device.');
           console.error(error);
         }
       }
 
-      function stopLuxCamera() {
-        const video = document.getElementById('luxCameraPreview');
-        const placeholder = document.getElementById('luxCameraPlaceholder');
+      function stopHeroCamera() {
+        const video = document.getElementById('heroCameraPreview');
+        const placeholder = document.getElementById('heroCameraPlaceholder');
 
-        if (luxCameraStream) {
-          luxCameraStream.getTracks().forEach((track) => track.stop());
-          luxCameraStream = null;
+        if (heroCameraStream) {
+          heroCameraStream.getTracks().forEach((track) => track.stop());
+          heroCameraStream = null;
         }
-        clearInterval(luxCountInterval);
-        if (luxViewerNode) luxViewerNode.textContent = '148';
+
         video.srcObject = null;
-        if (placeholder) placeholder.style.display = 'block';
+        if (placeholder) placeholder.style.display = 'flex';
       }
 
-      document.getElementById('luxStartCameraBtn').addEventListener('click', startLuxCamera);
-      document.getElementById('luxStopCameraBtn').addEventListener('click', stopLuxCamera);
-      startLuxCounter();
+      document.getElementById('heroCamStartBtn').addEventListener('click', startHeroCamera);
+      document.getElementById('heroCamStopBtn').addEventListener('click', stopHeroCamera);
     </script>
   </body>
 </html>
-
